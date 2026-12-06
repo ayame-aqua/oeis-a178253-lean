@@ -1,6 +1,7 @@
 # Odious Powers of Evil Numbers (OEIS A178253) — Lean 4 Formalization
 
 [![Lean 4 Verification](https://github.com/ayame-aqua/oeis-a178253-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/ayame-aqua/oeis-a178253-lean/actions/workflows/lean.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24886345.svg)](https://doi.org/10.5281/zenodo.24886345)
 
 Companion Lean 4 formalization and LaTeX manuscript for:
 
@@ -30,6 +31,7 @@ lake build
 
 Both modules compile in ~30 seconds total once the Mathlib cache is downloaded.
 
-## Paper Source
+## Paper & Citation
 
-The *Journal of Integer Sequences (JIS)* LaTeX source is in `paper/main.tex` and compiles cleanly with `pdflatex` (or directly on Overleaf).
+- **Manuscript**: LaTeX source in [`paper/main.tex`](paper/main.tex) and compiled PDF in [`paper/oeis_a178253.pdf`](paper/oeis_a178253.pdf) (compiles cleanly with `pdflatex` or `tectonic`).
+- **Permanent Archival DOI (Zenodo)**: [`10.5281/zenodo.24886345`](https://doi.org/10.5281/zenodo.24886345)
