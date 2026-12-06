@@ -1,0 +1,22 @@
+{
+  "title": "Odious Powers of Evil Numbers: Lacunary Asymptotics and Mechanized Classification of Weight-4 Bases (Lean 4 Formalization and Manuscript)",
+  "upload_type": "software",
+  "description": "Lean 4 (v4.33.1 + Mathlib) formalization and accompanying manuscript studying OEIS A178253 (least m >= 1 such that the m-th power of an evil number is odious). Includes standalone verified proofs of the separated block-sum theorem, lacunary density-1 theorems for k = 2 (mod 4) and weight 4 (exact a(y) = 24), and an unconditional classification of 75% of all odd weight-4 bases (y != 1 mod 8) via a verified polynomial-in-2^t reflection engine.",
+  "creators": [
+    {
+      "name": "Tang, Lewis",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "keywords": [
+    "OEIS A178253",
+    "evil numbers",
+    "odious numbers",
+    "binary sum of digits",
+    "number theory",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "MIT",
+  "access_right": "open"
+}
