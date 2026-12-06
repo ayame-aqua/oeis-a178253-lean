@@ -1,7 +1,7 @@
 # Odious Powers of Evil Numbers (OEIS A178253) — Lean 4 Formalization
 
 [![Lean 4 Verification](https://github.com/ayame-aqua/oeis-a178253-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/ayame-aqua/oeis-a178253-lean/actions/workflows/lean.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24886345.svg)](https://doi.org/10.5281/zenodo.24886345)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886345-blue)](https://doi.org/10.5281/zenodo.24886345)
 
 Companion Lean 4 formalization and LaTeX manuscript for:
 
