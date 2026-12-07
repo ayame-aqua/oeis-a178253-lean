@@ -1,7 +1,7 @@
 # Odious Powers of Evil Numbers (OEIS A178253) — Lean 4 Formalization
 
 [![Lean 4 Verification](https://github.com/ayame-aqua/oeis-a178253-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/ayame-aqua/oeis-a178253-lean/actions/workflows/lean.yml)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24886345-blue)](https://doi.org/10.5281/zenodo.24886345)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24886344.svg)](https://doi.org/10.5281/zenodo.24886344)
 
 Companion Lean 4 formalization and LaTeX manuscript for:
 
@@ -34,4 +34,4 @@ Both modules compile in ~30 seconds total once the Mathlib cache is downloaded.
 ## Paper & Citation
 
 - **Manuscript**: LaTeX source in [`paper/main.tex`](paper/main.tex) and compiled PDF in [`paper/oeis_a178253.pdf`](paper/oeis_a178253.pdf) (compiles cleanly with `pdflatex` or `tectonic`).
-- **Permanent Archival DOI (Zenodo)**: [`10.5281/zenodo.24886345`](https://doi.org/10.5281/zenodo.24886345)
+- **Permanent Concept DOI (Zenodo — always resolves to latest release)**: [`10.5281/zenodo.24886344`](https://doi.org/10.5281/zenodo.24886344)

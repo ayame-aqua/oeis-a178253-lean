@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or formalization, please cite it using the metadata below."
+type: software
+title: "Odious Powers of Evil Numbers: Lacunary Asymptotics and Mechanized Classification of Weight-4 Bases"
+version: 1.0.1
+doi: 10.5281/zenodo.24886344
+date-released: "2026-12-07"
+license: MIT
+authors:
+  - family-names: Tang
+    given-names: Lewis
+    affiliation: Independent Researcher
+    email: ayameaqua.lewis.tang@gmail.com
+    orcid: "https://orcid.org/0009-0001-0766-0074"
+repository-code: "https://github.com/ayame-aqua/oeis-a178253-lean"
+keywords:
+  - OEIS A178253
+  - evil numbers
+  - odious numbers
+  - binary sum of digits
+  - number theory
+  - Lean 4
+  - formal verification
