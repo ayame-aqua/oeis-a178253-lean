@@ -1,6 +1,6 @@
-# An odious power for every weight-four base congruent to 9 modulo 16
+# Independent verification: weight four, 9 modulo 16
 
-Computational proof accompanying A178253-residue9-check.py. The computation uses only exact integers. It is separate from the revised manuscript and has not been formalized in Lean.
+This Python certificate independently verifies an existing result, not a new sharp bound. The upstream Lean theorem is in [science-prince's merged PR #285328](https://github.com/lefttosolve2/open-math-agents/pull/285328), which builds on [QYshen-0521's PR #203997](https://github.com/lefttosolve2/open-math-agents/pull/203997) and credits the statement and earlier reductions, including [ayame-aqua's PR #191454](https://github.com/lefttosolve2/open-math-agents/pull/191454). This repository's exact-integer checker, `A178253-residue9-check.py`, is separate from that Lean formalization.
 
 ## Statement
 

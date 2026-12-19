@@ -2,7 +2,8 @@
 
 Use A178253-fixed-bit-3-4.py to reproduce both the 9 modulo 16 case
 and the extension below. Requires Python 3.10+, standard library only.
-Run with argument 4 to check only the new case.
+Run with argument `4` to check only the residue-17 case. The certificate is
+not formalized in Lean and makes no claim about priority.
 
 **Claim.** For every 5 ≤ b < c, the least exponent m for which
 (17 + 2ᵇ + 2ᶜ)ᵐ has odd binary digit sum is at most 20. The bound

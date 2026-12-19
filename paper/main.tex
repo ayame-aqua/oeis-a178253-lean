@@ -100,7 +100,7 @@ We distinguish results for almost all bases of a fixed binary weight from result
   \begin{itemize}
     \item $y \equiv 7 \pmod{8}$: $a(y) \le 4$, with $a(15) = 4$ and $a(y) = 2$ for all $y > 15$;
     \item $y \equiv 3 \pmod{8}$: $a(y) \le 17$, attained uniquely at $y = 3 + 2^{28} + 2^{29}$;
-    \item $y \equiv 5 \pmod{8}$: $a(y) \le 13$, attained uniquely at $y = 5 + 2^{7} + 2^{53}$ and $y = 5 + 2^{18} + 2^{49}$.
+    \item $y \equiv 5 \pmod{8}$: $a(y) \le 13$, attained exactly at $y = 5 + 2^{7} + 2^{53}$ and $y = 5 + 2^{18} + 2^{49}$.
   \end{itemize}
   For the difficult $y \equiv 5 \pmod{8}$ family, the generic fourth power $(5 + 2^b + 2^c)^4$ has odd binary weight $47$; we cover the parameter pairs $3\le b<c$ by six regions and seventy one-parameter families. The latter have $614$ finite entries, counting repetitions.
 
@@ -338,7 +338,7 @@ Moreover, the minimal odious exponent $a(y)$ obeys the sharp bounds:
 \begin{enumerate}
   \item If $y \equiv 7 \pmod{8}$, then $a(y) \le 4$, with $a(15) = 4$ and $a(y) = 2$ for all $y > 15$.
   \item If $y \equiv 3 \pmod{8}$, then $a(y) \le 17$, with equality uniquely at $y = 3 + 2^{28} + 2^{29}$.
-  \item If $y \equiv 5 \pmod{8}$, then $a(y) \le 13$, with equality uniquely at $y = 5 + 2^7 + 2^{53}$ and $y = 5 + 2^{18} + 2^{49}$.
+  \item If $y \equiv 5 \pmod{8}$, then $a(y) \le 13$, with equality exactly at $y = 5 + 2^7 + 2^{53}$ and $y = 5 + 2^{18} + 2^{49}$.
 \end{enumerate}
 \end{theorem}
 
@@ -479,6 +479,29 @@ Count & $1006$ & $556$ & $350$ & $186$ & $85$ & $53$ & $23$ & $20$ & $9$ & $5$ &
 
 The finite table describes this sample only. The density-one result concerns the fraction with $a(y)=24$ among all odd weight-four bases with $c\le N$ as $N\to\infty$. It does not assert convergence along each family with $c\to\infty$.
 
+\begin{example}[A weight-four base with least exponent $47$]
+\label{ex:weightfour47}
+Let $y_c=1+2^{33}+2^{579}+2^c$ for $c>579$.
+Direct exact-integer computation gives
+\[
+\begin{array}{c|r|r}
+c & a(y_c) & s_2(y_c^{a(y_c)})\\ \hline
+19562 & 36 & 126643\\
+19563 & 47 & 234337\\
+19564 & 37 & 132223
+\end{array}
+\]
+In particular, $s_2(y_{19563}^m)$ is even for $1\le m<47$.
+The density-one value $24$ is therefore not a uniform upper bound at weight four.
+The accompanying Python supplement checks that the maximum on this fixed slice is $47$, attained only at $c=19563$.
+The check uses exact shifted binomial sums for $580\le c<20916$ and disjoint blocks for $c\ge20916$, where the least exponent is $36$.
+This computation is not part of the Lean development.
+\end{example}
+
+Within the remaining class $y\equiv1\pmod 8$, the subclass $y\equiv9\pmod{16}$ already has an upstream Lean proof of the sharp bound $18$, attained only at $9+2^{106}+2^{116}$~\cite{OMA285328}.
+That proof builds on earlier work, including the author's classification reduction~\cite{OMA191454}.
+The accompanying residue-$9$ Python certificate independently verifies that existing result.
+
 We conclude with two open questions:
 \begin{enumerate}
   \item \textbf{Existence of $m^*(2^r)$ for all powers of two.}
@@ -503,7 +526,7 @@ The author also thanks Google Gemini for assistance with computational explorati
 \noindent\textbf{Code Availability.} The Lean~4 formalization is publicly available at \url{https://github.com/ayame-aqua/oeis-a178253-lean}; the project archive is listed at \url{https://doi.org/10.5281/zenodo.24886344}.
 
 \noindent\textbf{Declaration on the Use of AI.} During the preparation of this work, the author used Google Gemini to assist with computational exploration, designing and debugging the Lean~4 formalization, and drafting and editing the manuscript.
-The manuscript was revised with assistance from ChatGPT. Section~\ref{sec:lean} describes the scope of the Lean formalization.
+ChatGPT assisted with manuscript revision, exact-integer exploration, and preparation of the Python verifier for Example~\ref{ex:weightfour47}. Section~\ref{sec:lean} describes the scope of the Lean formalization.
 The author is responsible for the mathematical arguments, code, and text.
 
 \begin{thebibliography}{9}
@@ -534,6 +557,17 @@ ACM, 2020, pp.~367--381.
 OEIS Foundation Inc.,
 \emph{The On-Line Encyclopedia of Integer Sequences},
 published electronically at \url{https://oeis.org}, 2026.
+
+\bibitem{OMA285328}
+science-prince and Open Math Agents contributors,
+Odious powers of binary weight-four bases congruent to $9$ modulo $16$,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/285328}{Open Math Agents PR~\#285328},
+merged December 15, 2026.
+
+\bibitem{OMA191454}
+L. Tang (ayame-aqua),
+Classification reduction for the remaining weight-four residue classes,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/191454}{Open Math Agents PR~\#191454}, 2026.
 
 \end{thebibliography}
 

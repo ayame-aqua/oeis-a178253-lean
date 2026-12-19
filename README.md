@@ -31,16 +31,22 @@ lake build
 
 Both modules compile in ~30 seconds total once the Mathlib cache is downloaded.
 
-## Computational supplements (not Lean-formalized)
+## Computational supplements
 
-The [residue-9 proof](paper/supplement/A178253-residue9-proof.md) and
-[fixed-bit extension](paper/supplement/A178253-fixed-bit-extension.md)
-establish sharp uniform bounds of 18 and 20 for two further weight-four classes.
-Reproduce both with Python 3.10 or later:
+- [9 modulo 16](paper/supplement/A178253-residue9-proof.md): independent Python
+  verification of the sharp bound 18 and its unique equality case, already
+  formalized upstream in [science-prince's PR #285328](https://github.com/lefttosolve2/open-math-agents/pull/285328)
+  following earlier work, including [ayame-aqua's reduction in PR #191454](https://github.com/lefttosolve2/open-math-agents/pull/191454).
+- [17 modulo 32](paper/supplement/A178253-fixed-bit-extension.md): a separate
+  exact computational certificate for the sharp bound 20, not formalized here.
+- [Fixed lower bits (33, 579)](paper/supplement/A178253-fixed-slice-33-579.md):
+  exact computation with maximum 47 on this slice only, not a Lean theorem
+  or a bound for every base of weight four.
+
+Reproduce with Python 3.10 or later:
 
     python3 paper/supplement/A178253-fixed-bit-3-4.py
-
-The supplements are separate from the manuscript and its Lean statements.
+    python3 paper/supplement/A178253-fixed-slice-33-579.py --full
 
 ## Paper & Citation
 
