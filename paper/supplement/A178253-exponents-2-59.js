@@ -1,7 +1,7 @@
 // Exact computational certificates for first odd Hamming-weight powers of
 // odd four-bit integers, OEIS A178253. Node.js 18+, no third-party dependencies.
 // Run all rows: node A178253-exponents-2-59.js
-// Run selected rows: node A178253-exponents-2-59.js 51 53 55 59
+// Run selected rows: node A178253-exponents-2-59.js 51 53 55 56 59
 
 const nib=[0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4];
 function wt(x){let h=x.toString(16),n=0;for(let i=0;i<h.length;i++){let k=h.charCodeAt(i);n+=nib[k<58?k-48:k-87];}return n;}
@@ -84,13 +84,13 @@ const expected = [
   {"q":53,"kind":"family","d":[0,105,319,715],"h":[0,60,179,399],"T":122,"pos":[0,12870,39097,87629],"w":805147},
   {"q":54,"kind":"family","d":[0,24,29,53],"h":[0,9,6,40],"T":841,"pos":[0,20193,24395,44613],"w":383207},
   {"q":55,"kind":"family","d":[0,118,289,651],"h":[0,69,171,385],"T":114,"pos":[0,13521,33117,74599],"w":835677},
-  {"q":56,"kind":"witness","pos":[0,9534,11553,69996],"w":859507},
+  {"q":56,"kind":"family","d":[0,64,183,493],"h":[0,20,53,149],"T":221,"pos":[0,14164,40496,109102],"w":930541},
   {"q":57,"kind":"witness","pos":[0,43588,64177,78386],"w":921099},
   {"q":58,"kind":"witness","pos":[0,9364,11347,68748],"w":955397},
   {"q":59,"kind":"witness","pos":[0,44312,65243,79688],"w":1029775}
 ];
 
-if (expected.length !== 58 || expected.some((x,i)=>x.q!==i+2 || x.kind!==(x.q<=55?'family':'witness'))) throw Error('incomplete index');
+if (expected.length !== 58 || expected.some((x,i)=>x.q!==i+2 || x.kind!==(x.q<=56?'family':'witness'))) throw Error('incomplete index');
 const args = process.argv.slice(2).map(Number);
 if (args.some(q=>!Number.isInteger(q)||q<2||q>59)) throw Error('Each requested q must be an integer from 2 to 59');
 for (const x of expected) {

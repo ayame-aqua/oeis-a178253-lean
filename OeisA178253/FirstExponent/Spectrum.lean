@@ -220,11 +220,16 @@ def f55 : Family := ⟨55,114,21350,0,118,289,651,69,171,385,13521,33117,74599�
 theorem valid55 : f55.valid := by decide
 theorem check55 : check f55.seed f55.q f55.T₀ f55.B = true := by decide +native
 
-def families : List Family := [f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13,f14,f15,f16,f17,f18,f19,f20,f21,f22,f23,f24,f25,f26,f27,f28,f29,f30,f31,f32,f33,f34,f35,f36,f37,f38,f39,f40,f41,f42,f43,f44,f45,f46,f47,f48,f49,f50,f51,f52,f53,f54,f55]
-theorem spectrum (q : Nat) (h1 : 2 ≤ q) (h2 : q ≤ 55) :
+/-- The degree-24 double-contact family has first odd weight at 56. -/
+def f56 : Family := ⟨56,221,9000,0,64,183,493,20,53,149,14164,40496,109102⟩
+theorem valid56 : f56.valid := by decide
+theorem check56 : check f56.seed f56.q f56.T₀ f56.B = true := by decide +native
+
+def families : List Family := [f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13,f14,f15,f16,f17,f18,f19,f20,f21,f22,f23,f24,f25,f26,f27,f28,f29,f30,f31,f32,f33,f34,f35,f36,f37,f38,f39,f40,f41,f42,f43,f44,f45,f46,f47,f48,f49,f50,f51,f52,f53,f54,f55,f56]
+theorem spectrum (q : Nat) (h1 : 2 ≤ q) (h2 : q ≤ 56) :
     ∃ f : Family, f.q = q ∧ f.valid ∧ check f.seed f.q f.T₀ f.B = true := by
-  have h : q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 ∨ q = 6 ∨ q = 7 ∨ q = 8 ∨ q = 9 ∨ q = 10 ∨ q = 11 ∨ q = 12 ∨ q = 13 ∨ q = 14 ∨ q = 15 ∨ q = 16 ∨ q = 17 ∨ q = 18 ∨ q = 19 ∨ q = 20 ∨ q = 21 ∨ q = 22 ∨ q = 23 ∨ q = 24 ∨ q = 25 ∨ q = 26 ∨ q = 27 ∨ q = 28 ∨ q = 29 ∨ q = 30 ∨ q = 31 ∨ q = 32 ∨ q = 33 ∨ q = 34 ∨ q = 35 ∨ q = 36 ∨ q = 37 ∨ q = 38 ∨ q = 39 ∨ q = 40 ∨ q = 41 ∨ q = 42 ∨ q = 43 ∨ q = 44 ∨ q = 45 ∨ q = 46 ∨ q = 47 ∨ q = 48 ∨ q = 49 ∨ q = 50 ∨ q = 51 ∨ q = 52 ∨ q = 53 ∨ q = 54 ∨ q = 55 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  have h : q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 ∨ q = 6 ∨ q = 7 ∨ q = 8 ∨ q = 9 ∨ q = 10 ∨ q = 11 ∨ q = 12 ∨ q = 13 ∨ q = 14 ∨ q = 15 ∨ q = 16 ∨ q = 17 ∨ q = 18 ∨ q = 19 ∨ q = 20 ∨ q = 21 ∨ q = 22 ∨ q = 23 ∨ q = 24 ∨ q = 25 ∨ q = 26 ∨ q = 27 ∨ q = 28 ∨ q = 29 ∨ q = 30 ∨ q = 31 ∨ q = 32 ∨ q = 33 ∨ q = 34 ∨ q = 35 ∨ q = 36 ∨ q = 37 ∨ q = 38 ∨ q = 39 ∨ q = 40 ∨ q = 41 ∨ q = 42 ∨ q = 43 ∨ q = 44 ∨ q = 45 ∨ q = 46 ∨ q = 47 ∨ q = 48 ∨ q = 49 ∨ q = 50 ∨ q = 51 ∨ q = 52 ∨ q = 53 ∨ q = 54 ∨ q = 55 ∨ q = 56 := by omega
+  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact ⟨f2,rfl,valid2,check2⟩
   · exact ⟨f3,rfl,valid3,check3⟩
   · exact ⟨f4,rfl,valid4,check4⟩
@@ -279,8 +284,9 @@ theorem spectrum (q : Nat) (h1 : 2 ≤ q) (h2 : q ≤ 55) :
   · exact ⟨f53,rfl,valid53,check53⟩
   · exact ⟨f54,rfl,valid54,check54⟩
   · exact ⟨f55,rfl,valid55,check55⟩
+  · exact ⟨f56,rfl,valid56,check56⟩
 
-theorem all_families (q : Nat) (h1 : 2 ≤ q) (h2 : q ≤ 55) :
+theorem all_families (q : Nat) (h1 : 2 ≤ q) (h2 : q ≤ 56) :
     ∃ y : Nat → Nat, StrictMono y ∧ (∀ t, y t % 2 = 1) ∧
       (∀ t, (Nat.digits 2 (y t)).sum = 4) ∧
       (∀ t n, 0 < n → n ≤ q → (Nat.digits 2 (y t ^ n)).sum % 2 = (if n=q then 1 else 0)) := by
