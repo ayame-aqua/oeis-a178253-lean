@@ -10,7 +10,7 @@ Companion Lean 4 formalization and LaTeX manuscript for:
 
 ## Verified Theorems
 
-All proofs compile under Lean `v4.33.1` with `autoImplicit = false`, `relaxedAutoImplicit = false`, **zero `sorry`s**, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+The manuscript theorems in the table below compile under Lean `v4.33.1` with `autoImplicit = false`, `relaxedAutoImplicit = false`, **zero `sorry`s**, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 | Paper Result | Lean Module | Declaration |
 | :--- | :--- | :--- |
@@ -20,16 +20,32 @@ All proofs compile under Lean `v4.33.1` with `autoImplicit = false`, `relaxedAut
 | Explicit gaps (Lacunary weight-4 exact $a(y)=24$) | `OeisA178253/LacunaryOdious.lean` | `LacunaryOdious.lacunary_weight_four_exact_24` |
 | Existence (Unconditional weight-4, $y \not\equiv 1 \pmod 8$) | `OeisA178253/Weight4Odious.lean` | `Weight4Odious.weight_four_not_one_mod_eight`, `weight_four_even_shift` |
 
+## First-exponent research supplement
+
+The additional Lean modules under `OeisA178253/FirstExponent/` establish results beyond the current manuscript. For an odd natural number with exactly four binary ones, the first exponent is the least positive power whose binary weight is odd.
+
+| Result | Declaration | Verification scope |
+| :--- | :--- | :--- |
+| Infinitely many bases for each first exponent 2–16 | `Spectrum.kernel_all_families` | Standard axioms only |
+| Infinitely many bases for each first exponent 2–55 | `Spectrum.all_families` | Standard axioms plus native computation for 17–55 |
+| One base for each first exponent 56–61 | `FirstExponentPoints.point_spectrum_weight4` | Native computation for finite witnesses |
+| One base for each first exponent 2–61 | `FirstExponentSpectrum.points` | Combines the preceding results |
+
+The coefficient recurrence, carry-free separation lemmas, normalization, and checker soundness are proved in Lean. Larger numerical decisions use `decide +native`, which adds generated compiler-backed axioms; they are **not** standard-axioms-only kernel computations. The point module also checks the exact terminal binary weights for exponents 56–61. The files contain no `sorry`. The two prior manuscript modules are unchanged.
+
+The supplement establishes existence, not a global upper bound or impossibility for larger first exponents. It does not assert infinite families for 56–61 or a historical priority claim. The separate computational supplement in PR #2 covers the same 54 families and four of the six finite witnesses.
+
 ## Reproducing the Verification
 
 Install [elan](https://github.com/leanprover/elan), then run:
 
 ```bash
 lake exe cache get
+ulimit -s 65536  # optional on POSIX systems for the larger checkers
 lake build
 ```
 
-Both modules compile in ~30 seconds total once the Mathlib cache is downloaded.
+The original modules are quick to compile; the first-exponent supplement takes several minutes after the Mathlib cache is downloaded. The spectrum and point modules print their axiom dependencies during the build.
 
 ## Computational supplements
 
