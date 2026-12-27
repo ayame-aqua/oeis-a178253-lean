@@ -28,12 +28,24 @@ The additional Lean modules under `OeisA178253/FirstExponent/` establish results
 | :--- | :--- | :--- |
 | Infinitely many bases for each first exponent 2–16 | `Spectrum.kernel_all_families` | Standard axioms only |
 | Infinitely many bases for each first exponent 2–56 | `Spectrum.all_families` | Standard axioms plus native computation for 17–56 |
-| One base for each first exponent 56–61 | `FirstExponentPoints.point_spectrum_weight4` | Native computation for finite witnesses |
-| One base for each first exponent 2–61 | `FirstExponentSpectrum.points` | Combines the preceding results |
+| One base for each first exponent 56–65 | `FirstExponentPoints.point_spectrum_weight4` | Native computation for finite witnesses |
+| One base for each first exponent 2–65 | `FirstExponentSpectrum.points` | Combines the preceding results |
 
-The coefficient recurrence, carry-free separation lemmas, normalization, and checker soundness are proved in Lean. Larger numerical decisions use `decide +native`, which adds generated compiler-backed axioms; they are **not** standard-axioms-only kernel computations. The point module also checks the exact terminal binary weights for exponents 56–61. The files contain no `sorry`. The two prior manuscript modules are unchanged.
+The coefficient recurrence, carry-free separation lemmas, normalization, and checker soundness are proved in Lean. Larger numerical decisions use `decide +native`, which adds generated compiler-backed axioms; they are **not** standard-axioms-only kernel computations. The point module also checks the exact terminal binary weights for exponents 56–65, including both supplied exponent-65 witnesses. The files contain no `sorry`. The two prior manuscript modules are unchanged.
 
-The supplement establishes existence, not a global upper bound or impossibility for larger first exponents. It does not assert infinite families for 57–61 or a historical priority claim. The separate computational supplement covers the same 55 families and three of the remaining finite witnesses. The new family for first exponent 56 is given by positive bit positions `(64T+20, 183T+53, 493T+149)` for every integer `T ≥ 221`; its terminal weight 930,541 is independently certified by the exact JavaScript replay.
+The supplement establishes existence, not a global upper bound or impossibility for larger first exponents. It does not assert infinite families for 57–65 or a historical priority claim. The separate computational supplement covers the same 55 families and three of the remaining finite witnesses. The new family for first exponent 56 is given by positive bit positions `(64T+20, 183T+53, 493T+149)` for every integer `T ≥ 221`; its terminal weight 930,541 is independently certified by the exact JavaScript replay.
+
+The point-existence extension uses the five certificates below. All prior powers have even binary weight; the terminal weights are exact.
+
+| First exponent | Positive set-bit positions | Terminal weight |
+| :--- | :--- | ---: |
+| 62 | (16310, 45347, 69304) | 942,627 |
+| 63 | (16214, 45080, 68896) | 987,907 |
+| 64 | (16406, 45614, 69712) | 1,004,135 |
+| 65 | (16342, 45436, 69440) | 1,049,079 |
+| 65 | (16374, 45525, 69576) | 1,049,061 |
+
+Both 65 cases have explicit oddness, weight-four and first-exponent theorems (`FirstExponentPoints.exact65a` and `exact65b`). Their respective terminal-weight theorems are also checked. Independently reproduce all five with `node paper/supplement/A178253-points-62-65.js` (Node.js 18+).
 
 ## Reproducing the Verification
 
