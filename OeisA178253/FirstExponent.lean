@@ -1,11 +1,11 @@
 import OeisA178253.FirstExponent.Spectrum
 import OeisA178253.FirstExponent.PointWitnesses
 
-/-! Existence of a point for each first exponent from 2 through 61.
+/-! Existence of a point for each first exponent from 2 through 65.
 The infinite-family conclusion remains restricted to 2 through 56. -/
 namespace FirstExponentSpectrum
 
-theorem points (q : Nat) (hlo : 2 ≤ q) (hhi : q ≤ 61) :
+theorem points (q : Nat) (hlo : 2 ≤ q) (hhi : q ≤ 65) :
     ∃ y : Nat, y % 2 = 1 ∧ (Nat.digits 2 y).sum = 4 ∧
       (∀ n, 0 < n → n ≤ q → (Nat.digits 2 (y^n)).sum % 2 = (if n=q then 1 else 0)) := by
   by_cases h56 : q ≤ 56
