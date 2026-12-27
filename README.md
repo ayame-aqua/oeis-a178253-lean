@@ -27,13 +27,13 @@ The additional Lean modules under `OeisA178253/FirstExponent/` establish results
 | Result | Declaration | Verification scope |
 | :--- | :--- | :--- |
 | Infinitely many bases for each first exponent 2–16 | `Spectrum.kernel_all_families` | Standard axioms only |
-| Infinitely many bases for each first exponent 2–55 | `Spectrum.all_families` | Standard axioms plus native computation for 17–55 |
+| Infinitely many bases for each first exponent 2–56 | `Spectrum.all_families` | Standard axioms plus native computation for 17–56 |
 | One base for each first exponent 56–61 | `FirstExponentPoints.point_spectrum_weight4` | Native computation for finite witnesses |
 | One base for each first exponent 2–61 | `FirstExponentSpectrum.points` | Combines the preceding results |
 
 The coefficient recurrence, carry-free separation lemmas, normalization, and checker soundness are proved in Lean. Larger numerical decisions use `decide +native`, which adds generated compiler-backed axioms; they are **not** standard-axioms-only kernel computations. The point module also checks the exact terminal binary weights for exponents 56–61. The files contain no `sorry`. The two prior manuscript modules are unchanged.
 
-The supplement establishes existence, not a global upper bound or impossibility for larger first exponents. It does not assert infinite families for 56–61 or a historical priority claim. The separate computational supplement in PR #2 covers the same 54 families and four of the six finite witnesses.
+The supplement establishes existence, not a global upper bound or impossibility for larger first exponents. It does not assert infinite families for 57–61 or a historical priority claim. The separate computational supplement covers the same 55 families and three of the remaining finite witnesses. The new family for first exponent 56 is given by positive bit positions `(64T+20, 183T+53, 493T+149)` for every integer `T ≥ 221`; its terminal weight 930,541 is independently certified by the exact JavaScript replay.
 
 ## Reproducing the Verification
 

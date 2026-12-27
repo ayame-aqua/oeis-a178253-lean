@@ -4,10 +4,10 @@ Let $s_2(n)$ denote the number of ones in the binary expansion of $n$. For a bas
 
 This supplement certifies the following statements by exact integer arithmetic:
 
-* For each integer $2\le q\le55$, there are infinitely many odd weight-four bases with $q(y)=q$.
-* For every $56\le q\le59$, an explicit individual odd weight-four base has $q(y)=q$. Thus every integer in $2\le q\le59$ is realized. The latter four rows are not claimed to give infinite families.
+* For each integer $2\le q\le56$, there are infinitely many odd weight-four bases with $q(y)=q$.
+* For every $57\le q\le59$, an explicit individual odd weight-four base has $q(y)=q$. Thus every integer in $2\le q\le59$ is realized. The latter three rows are not claimed to give infinite families.
 
-Neither statement supplies a universal upper bound, settles existence for all bases of weight four, asserts historical priority, or constitutes a Lean formalization. This supplement is independent of the existing manuscript revision. It does not modify the paper or Lean files.
+Neither statement supplies a universal upper bound, settles existence for all bases of weight four, asserts historical priority, or constitutes a Lean formalization. This computational supplement is separate from the manuscript and from its companion Lean theorems. In particular, the exact terminal weights below are independently calculated here; the Lean spectrum checker proves the first-exponent parity conclusion.
 
 ## Reproduction
 
@@ -16,7 +16,7 @@ Run the standalone program with Node.js 18 or later (no packages):
 ```sh
 node paper/supplement/A178253-exponents-2-59.js
 # A smaller selection:
-node paper/supplement/A178253-exponents-2-59.js 51 53 55 59
+node paper/supplement/A178253-exponents-2-59.js 51 53 55 56 59
 ```
 
 The [CSV](A178253-exponents-2-59.csv) has one row per exponent. In a family row, the positive set-bit positions are $a=d_a T+h_a$, $b=d_b T+h_b$, $c=d_c T+h_c$ for every integer $T\ge\texttt{min\_T}$. The sample columns $a,b,c$ use $T=\texttt{min\_T}$. In a witness row, the positions are fixed and the affine columns are blank. The last column is the exact digit weight at the first odd-weight power; in a family row that weight is constant throughout the certified tail.
@@ -49,7 +49,7 @@ $$
 
 It verifies that this sum is even for every $1\le m<q$ and odd for $m=q$. The positive positions vary with $T$, so each family contains infinitely many distinct odd bases. As an independent check, the program also computes the full integer powers at the stated threshold and compares all digit weights against the coefficient sums.
 
-For the four individual witnesses, it computes each whole integer power directly using shift-and-add multiplication and checks that the first odd digit weight is exactly at the listed exponent. All coefficients and full powers use exact BigInt arithmetic; the degree, bit-length and threshold parameters are small integers. The threshold need not be minimal.
+For the three individual witnesses, it computes each whole integer power directly using shift-and-add multiplication and checks that the first odd digit weight is exactly at the listed exponent. All coefficients and full powers use exact BigInt arithmetic; the degree, bit-length and threshold parameters are small integers. The threshold need not be minimal.
 
 ## Selected results
 
@@ -60,9 +60,11 @@ For the four individual witnesses, it computes each whole integer power directly
 | 53 | infinite family | (12870, 39097, 87629) | 805147 |
 | 54 | infinite family | (20193, 24395, 44613) | 383207 |
 | 55 | infinite family | (13521, 33117, 74599) | 835677 |
-| 56 | individual witness | (9534, 11553, 69996) | 859507 |
+| 56 | infinite family | (14164, 40496, 109102) | 930541 |
 | 57 | individual witness | (43588, 64177, 78386) | 921099 |
 | 58 | individual witness | (9364, 11347, 68748) | 955397 |
 | 59 | individual witness | (44312, 65243, 79688) | 1029775 |
+
+The q=56 family uses the positive bit positions $(64T+20,183T+53,493T+149)$ for every integer $T\ge221$. The earlier individual q=56 witness is preserved in the Lean point-witness module.
 
 The complete table and replay cover all 58 exponents. The family proof is a finite exact computational certificate, not an inference from a sample or a claim about the entire exponent spectrum. The constructive search is not claimed exhaustive.
