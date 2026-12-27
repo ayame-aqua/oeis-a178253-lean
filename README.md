@@ -8,6 +8,10 @@ Companion Lean 4 formalization and LaTeX manuscript for:
 > **Odious Powers of Evil Numbers: Lacunary Exponents and Three Residue Classes at Weight Four**
 > Lewis Tang (`ayameaqua.lewis.tang@gmail.com`)
 
+## Additional late-family result
+
+The standalone module `OeisA178253.FirstExponent.LateFamilies` extends the results below specifically at first exponent 61. `LateFamilies.infinite61` and `LateFamilies.exact61_tail` establish infinitely many odd weight-four bases and the explicit family `(32T+22, 89T+46, 136T+80)` for integer `T ≥ 518`, using native computation. This supersedes the earlier point-only scope for 61; the contiguous `Spectrum` theorem remains 2–56, and 60 remains point-only. The exact terminal weight 913,393 is independently reproduced by `node paper/supplement/A178253-affine-61.js`.
+
 ## Verified Theorems
 
 The manuscript theorems in the table below compile under Lean `v4.33.1` with `autoImplicit = false`, `relaxedAutoImplicit = false`, **zero `sorry`s**, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
