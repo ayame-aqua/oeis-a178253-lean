@@ -1,6 +1,6 @@
 # Independent verification: weight four, 9 modulo 16
 
-This Python certificate independently verifies an existing result, not a new sharp bound. The upstream Lean theorem is in [science-prince's merged PR #285328](https://github.com/lefttosolve2/open-math-agents/pull/285328), which builds on [QYshen-0521's PR #203997](https://github.com/lefttosolve2/open-math-agents/pull/203997) and credits the statement and earlier reductions, including [ayame-aqua's PR #191454](https://github.com/lefttosolve2/open-math-agents/pull/191454). This repository's exact-integer checker, `A178253-residue9-check.py`, is separate from that Lean formalization.
+This Python certificate independently verifies an existing result, not a new sharp bound. The upstream Lean theorem is in [science-prince's merged PR #285328](https://github.com/lefttosolve2/open-math-agents/pull/285328), which builds on [QYshen-0521's PR #203997](https://github.com/lefttosolve2/open-math-agents/pull/203997) and credits the statement and earlier reductions, including [ayame-aqua's PR #191454](https://github.com/lefttosolve2/open-math-agents/pull/191454). This repository's exact-integer checker, [`A178253-fixed-bit-3-4.py`](A178253-fixed-bit-3-4.py), is separate from that Lean formalization.
 
 ## Statement
 
@@ -43,6 +43,10 @@ The separated region has a witness m=5, and outside the finite tails each family
 
 ## Reproduce
 
-Run: python3 A178253-residue9-check.py
+From the repository root, run
+
+```sh
+python3 paper/supplement/A178253-fixed-bit-3-4.py 3
+```
 
 Requires Python 3.10 or later (int.bit_count); no third-party packages. This settles the fixed lowest positive bit position a=3 inside the manuscript's remaining class y≡1 (mod 8). It does not settle all a≥4, the general weight-four case, or the full OEIS conjecture.

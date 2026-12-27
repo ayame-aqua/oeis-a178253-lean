@@ -28,6 +28,6 @@ For every tail pair the checker scans powers in increasing exponent order.
 The maximum least exponent is 20, and the two pairs in the claim are
 the only ones attaining it. No base outside the tails can attain 20.
 
-Both results are exact computational proofs, not random tests and not
-yet Lean formalizations. Together they settle lowest positive bit
-positions 3 and 4; the general argument for all higher positions is open.
+This repository supplies exact Python certificates for lowest positive bit positions 3 and 4.
+The 9 modulo 16 result also has an [upstream Lean proof](https://github.com/lefttosolve2/open-math-agents/pull/285328).
+The 17 modulo 32 result is not formalized here. The general case of higher positions remains open.

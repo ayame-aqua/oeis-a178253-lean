@@ -179,7 +179,7 @@ We call $n = \sum_{j=1}^k 2^{a_j}$ \emph{$(k,m)$-separated} if $|E(\mathbf{e}) -
 For fixed $k$ and $m$, the number of tuples $(a_1, \dots, a_k) \in [0, N)^k$ failing $(k,m)$-separation is bounded by the number of lattice points inside a finite union of thickened hyperplanes $|(\mathbf{e} - \mathbf{e}') \cdot \mathbf{a}| < B(k,m)$, which is $O_{k,m}(N^{k-1})$.
 There are $\binom{N}{k}$ such bases below $2^N$, so the exceptional proportion is $O_{k,m}(1/N)$. This estimate extends between consecutive powers of two by bounding exceptions at the larger cutoff and the total count at the smaller cutoff. A finite union of exceptional sets is still negligible. Among odd bases, fix $a_1=0$: there are $\binom{N-1}{k-1}$ choices, and only $O_{k,m}(N^{k-2})$ exceptions because at least one remaining coefficient of $\mathbf e-\mathbf e'$ is nonzero.
 
-\subsection{$S_k$-orbit symmetry and the $2$-adic divisibility obstruction}
+\subsection{\texorpdfstring{$S_k$-orbit symmetry and the $2$-adic divisibility obstruction}{Permutation orbits and the 2-adic divisibility obstruction}}
 
 The symmetric group $S_k$ acts on weak $k$-compositions $\mathbf{e} = (e_1, \dots, e_k)$ of $m$ by permuting coordinates, preserving the multinomial coefficient $\binom{m}{e_1, \dots, e_k}$.
 For a composition $\mathbf{e}$ whose distinct parts $v_1, \dots, v_r$ occur with positive multiplicities $b_1, \dots, b_r$ ($\sum_{i=1}^r b_i = k$), the size of its $S_k$-orbit is the multinomial coefficient $\binom{k}{b_1, \dots, b_r}$.
@@ -254,7 +254,7 @@ $16$ & $\mathtt{10000}$  & $4$ & $48$ & $32$ & $\mathtt{100000}$ & $5$ & $96$ \\
 \end{tabular}
 \end{table}
 
-\subsection{Explicit theorems for $k \equiv 2 \pmod{4}$ and $k = 4$}
+\subsection{\texorpdfstring{Explicit theorems for $k \equiv 2 \pmod{4}$ and $k = 4$}{Explicit theorems for k = 2 mod 4 and k = 4}}
 
 We now record the two cases we have completely formalized in Lean~4.
 
@@ -318,7 +318,7 @@ Then $y^m$ is evil for every $1 \le m \le 23$ and odious for $m = 24$; that is, 
 In particular, the set of weight-$4$ evil integers satisfying $a(y) = 24$ has asymptotic density~$1$ among all weight-$4$ integers.
 \end{theorem}
 
-\section{Unconditional Classification of Weight-$4$ Bases with $y \not\equiv 1 \pmod{8}$}
+\section{\texorpdfstring{Unconditional Classification of Weight-$4$ Bases with $y \not\equiv 1 \pmod{8}$}{Weight-four bases with odd part 3, 5 or 7 modulo 8}}
 \label{sec:w4}
 
 The density-one result does not settle existence for every base. We now treat every weight-four base whose odd part lies in residue class $3$, $5$, or $7$ modulo $8$, without a separation assumption. The classes have different sizes: for $y=1+2^a+2^b+2^c$ with $1\le a<b<c\le N$, the excluded class $1$ is exactly the case $a\ge3$. The covered share is therefore $1-\binom{N-2}{3}/\binom{N}{3}$, which tends to zero. At $N=25$ it is $529/2300=23\%$.
@@ -342,7 +342,7 @@ Moreover, the minimal odious exponent $a(y)$ obeys the sharp bounds:
 \end{enumerate}
 \end{theorem}
 
-\subsection{The case $y \equiv 3 \pmod{4}$ ($y = 3 + 2^b + 2^c$, $2 \le b < c$)}
+\subsection{\texorpdfstring{The case $y \equiv 3 \pmod{4}$ ($y = 3 + 2^b + 2^c$, $2 \le b < c$)}{The case y = 3 modulo 4}}
 
 The key phenomenon for $y \equiv 3 \pmod{4}$ is that the low-order block $3^2 = 9 = 1 + 2^3$ has binary weight $2$ rather than $3$, causing an automatic parity flip in the generic square:
 \[
@@ -365,7 +365,7 @@ Checking all possible collisions among $\{0, 3, b+1, b+2, c+1, c+2, 2b, b+c+1, 2
   Checking the $31$ finite cases $3 \le b \le 33$ verifies every base, with the unique maximum $a(y) = 17$ occurring at $b = 28, c = 29$.
 \end{itemize}
 
-\subsection{The case $y \equiv 5 \pmod{8}$ ($y = 5 + 2^b + 2^c$, $3 \le b < c$)}
+\subsection{\texorpdfstring{The case $y \equiv 5 \pmod{8}$ ($y = 5 + 2^b + 2^c$, $3 \le b < c$)}{The case y = 5 modulo 8}}
 
 For $y = 5 + 2^b + 2^c$, both $y^2$ (generic weight $10$) and $y^3$ (generic weight $32$) have even generic binary weight.
 The first odd generic exponent is $m = 4$:
@@ -377,13 +377,14 @@ whose $15$ coefficients $c_{j,k} = \frac{4!}{(4-j-k)!\,j!\,k!} 5^{4-j-k}$ have b
   \sum_{0 \le j + k \le 4} s_2(c_{j,k}) = 5 + 6 + 4 + 2 + 1 + 6 + 4 + 4 + 1 + 4 + 4 + 2 + 2 + 1 + 1 = 47 \equiv 1 \pmod{2}.
 \]
 
-Ordering the $15$ linear forms $j b + k c$ partitions the positive cone $\{b \ge 10, b < c\}$ according to the five interior critical slopes $c/b \in \{\tfrac{4}{3}, \tfrac{3}{2}, 2, 3, 4\}$ (together with the boundary $c/b = 1$) into six open chambers.
-Each of these six chambers admits a unimodular bijection $(u, v) \in \N^2 \mapsto (b, c)$ (determinant $\pm 1$) under which every consecutive exponent gap is a nonnegative linear combination of $u, v$ plus a constant at least the bit-length of the preceding coefficient; see Table~\ref{tab:chambers}.
-Each coefficient $d$ with start $E$ satisfies $d<2^{E^\prime-E}$, where $E^\prime$ is the next start. Applying Lemma~\ref{lem:basic} successively to these disjoint blocks gives $s_2(y^4)=47$ throughout the six regions.
+The order of the $15$ exponents $jb+kc$ changes at the slopes $c/b\in\{\tfrac43,\tfrac32,2,3,4\}$ for $c>b$.
+Within each of the six open sectors, Table~\ref{tab:chambers} specifies a smaller region $C_i$ by imposing additional gap inequalities.
+In the indicated unimodular coordinates $(u,v)\in\N^2$, each consecutive gap $E^\prime-E$ is a nonnegative linear combination of $u,v$ plus a constant at least the bit-length of the coefficient $d$ at $E$.
+Thus $d<2^{E^\prime-E}$, and Lemma~\ref{lem:basic} gives $s_2(y^4)=47$ on $C_1\cup\cdots\cup C_6$.
 
 \begin{table}[ht]
 \centering
-\caption{The $6$ unimodular open chambers for $y = 5 + 2^b + 2^c$ ($b \ge 10$), on all of which $s_2(y^4) = 47$.}
+\caption{Six regions with separated blocks for $y=5+2^b+2^c$ ($b\ge10$). Each has $s_2(y^4)=47$.}
 \label{tab:chambers}
 \begin{tabular}{@{}llll@{}}
 \toprule
@@ -434,7 +435,7 @@ The accompanying Mathlib modules use Lean~4 (toolchain \texttt{v4.33.1}). Table~
 \caption{Correspondence between paper results and formally verified Lean~4 declarations.}
 \label{tab:lean}
 \footnotesize
-\begin{tabular}{@{}p{0.38\linewidth}p{0.57\linewidth}@{}}
+\begin{tabular}{@{}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.57\linewidth}@{}}
 \toprule
 Paper result & Lean~4 declaration \\
 \midrule
