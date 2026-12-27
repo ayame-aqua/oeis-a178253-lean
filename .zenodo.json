@@ -1,7 +1,7 @@
 {
-  "title": "Odious Powers of Evil Numbers: Lacunary Asymptotics and Mechanized Classification of Weight-4 Bases (Lean 4 Formalization and Manuscript)",
+  "title": "Odious Powers of Evil Numbers: Lacunary Exponents and Three Residue Classes at Weight Four (Lean 4 Formalization and Manuscript)",
   "upload_type": "software",
-  "description": "Lean 4 (v4.33.1 + Mathlib) formalization and accompanying manuscript studying OEIS A178253 (least m >= 1 such that the m-th power of an evil number is odious). Includes standalone verified proofs of the separated block-sum theorem, lacunary density-1 theorems for k = 2 (mod 4) and weight 4 (exact a(y) = 24), and an unconditional classification of 75% of all odd weight-4 bases (y != 1 mod 8) via a verified polynomial-in-2^t reflection engine.",
+  "description": "Lean 4 (v4.33.1 + Mathlib) formalization and accompanying manuscript studying OEIS A178253 (least m >= 1 such that the m-th power of an evil number is odious). Includes standalone verified proofs of the separated block-sum theorem, lacunary exponent results for k = 2 (mod 4) and weight 4 (exact a(y) = 24), and an unconditional existence theorem in residue classes 3, 5, and 7 modulo 8 via a verified polynomial-in-2^t reflection engine.",
   "creators": [
     {
       "name": "Tang, Lewis",

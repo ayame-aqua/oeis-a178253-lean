@@ -3,12 +3,12 @@ import Mathlib
 /-!
 # Unconditional Classification of Weight-4 Bases with `y ≢ 1 (mod 8)` (OEIS A178253)
 
-Standalone Lean 4 formalization of Theorem 3 (`thm:w4-uncond`) for the paper:
-"Odious Powers of Evil Numbers: Lacunary Asymptotics and Mechanized Classification of Weight-4 Bases"
+Standalone Lean 4 formalization of the existence statement (`thm:w4-uncond`) for the paper:
+"Odious Powers of Evil Numbers: Lacunary Exponents and Three Residue Classes at Weight Four"
 
 Proves unconditionally, with zero `sorry` and standard axioms only
 (`propext`, `Classical.choice`, `Quot.sound`), that every positive weight-4 integer
-`x = 2^r * y` with odd part `y % 8 ≠ 1` (covering 75% of all odd weight-4 bases,
+`x = 2^r * y` with odd part `y % 8 ≠ 1` (covering the odd residue classes 3, 5, and 7 modulo 8,
 including `y = 15`) possesses a positive integer exponent `m` such that `x ^ m` is odious.
 -/
 
@@ -1016,7 +1016,7 @@ end W4_5
 
 
 /-- Complete unconditional theorem for ALL odd weight-4 bases with `y % 8 ≠ 1`
-(covering 75% of all odd weight-4 bases, including `y = 15`). -/
+(covering the odd residue classes 3, 5, and 7 modulo 8, including `y = 15`). -/
 theorem weight_four_not_one_mod_eight {y : ℕ}
     (hodd : Odd y) (hmod : y % 8 ≠ 1) (hsum : (Nat.digits 2 y).sum = 4) :
     ∃ m : ℕ, 0 < m ∧ Odd (Nat.digits 2 (y ^ m)).sum := by
