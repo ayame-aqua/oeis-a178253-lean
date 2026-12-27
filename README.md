@@ -8,10 +8,6 @@ Companion Lean 4 formalization and LaTeX manuscript for:
 > **Odious Powers of Evil Numbers: Lacunary Exponents and Three Residue Classes at Weight Four**
 > Lewis Tang (`ayameaqua.lewis.tang@gmail.com`)
 
-## Additional late-family result
-
-The standalone module `OeisA178253.FirstExponent.LateFamilies` extends the results below specifically at first exponent 61. `LateFamilies.infinite61` and `LateFamilies.exact61_tail` establish infinitely many odd weight-four bases and the explicit family `(32T+22, 89T+46, 136T+80)` for integer `T ≥ 518`, using native computation. This supersedes the earlier point-only scope for 61; the contiguous `Spectrum` theorem remains 2–56, and 60 remains point-only. The exact terminal weight 913,393 is independently reproduced by `node paper/supplement/A178253-affine-61.js`.
-
 ## Verified Theorems
 
 The manuscript theorems in the table below compile under Lean `v4.33.1` with `autoImplicit = false`, `relaxedAutoImplicit = false`, **zero `sorry`s**, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
@@ -26,20 +22,34 @@ The manuscript theorems in the table below compile under Lean `v4.33.1` with `au
 
 ## First-exponent research supplement
 
-The additional Lean modules under `OeisA178253/FirstExponent/` establish results beyond the current manuscript. For an odd natural number with exactly four binary ones, the first exponent is the least positive power whose binary weight is odd.
+For an odd positive integer $y$ with exactly four ones in binary, let $q(y)$ be the least positive integer $m$ for which $y^m$ has odd binary weight, when such an exponent exists.
+
+The [Lean supplement](OeisA178253/FirstExponent/) proves that **every first exponent from 2 through 65 occurs**. It also proves that **each exponent from 2 through 56, and 61, occurs infinitely often**. For 57–60 and 62–65, the current Lean results give individual examples. Whether 65 is a global upper bound for all weight-four bases remains open in this formalization.
 
 | Result | Declaration | Verification scope |
 | :--- | :--- | :--- |
 | Infinitely many bases for each first exponent 2–16 | `Spectrum.kernel_all_families` | Standard axioms only |
-| Infinitely many bases for each first exponent 2–56 | `Spectrum.all_families` | Standard axioms plus native computation for 17–56 |
-| One base for each first exponent 56–65 | `FirstExponentPoints.point_spectrum_weight4` | Native computation for finite witnesses |
-| One base for each first exponent 2–65 | `FirstExponentSpectrum.points` | Combines the preceding results |
+| Infinitely many bases for each first exponent 2–56 | `Spectrum.all_families` | Native computation for 17–56 |
+| Infinitely many bases with first exponent 61 | `LateFamilies.exact61_tail`, `LateFamilies.infinite61` | Explicit family and strict monotonicity, using native computation |
+| A witness for each first exponent 56–65 | `FirstExponentPoints.point_spectrum_weight4` | Native computation for finite witnesses |
+| A witness for each first exponent 2–65 | `FirstExponentSpectrum.points` | Combines `Spectrum.all_families` with the finite witnesses |
 
-The coefficient recurrence, carry-free separation lemmas, normalization, and checker soundness are proved in Lean. Larger numerical decisions use `decide +native`, which adds generated compiler-backed axioms; they are **not** standard-axioms-only kernel computations. The point module also checks the exact terminal binary weights for exponents 56–65, including both supplied exponent-65 witnesses. The files contain no `sorry`. The two prior manuscript modules are unchanged.
+Lean proves the coefficient recurrence, carry-free separation lemmas, normalization and checker soundness. Larger numerical decisions use `decide +native` and rely on generated compiler-backed axioms. The supplement contains no `sorry`. The two manuscript modules are unchanged.
 
-The supplement establishes existence, not a global upper bound or impossibility for larger first exponents. It does not assert infinite families for 57–65 or a historical priority claim. The separate computational supplement covers the same 55 families and three of the remaining finite witnesses. The new family for first exponent 56 is given by positive bit positions `(64T+20, 183T+53, 493T+149)` for every integer `T ≥ 221`; its terminal weight 930,541 is independently certified by the exact JavaScript replay.
+### Explicit infinite families
 
-The point-existence extension uses the five certificates below. All prior powers have even binary weight; the terminal weights are exact.
+The triples below give the positive set-bit positions of $y=1+2^a+2^b+2^c$. Each formula holds for every integer $T$ in the indicated range.
+
+| First exponent | $(a,b,c)$ | Range | Terminal weight from JavaScript replay |
+| :--- | :--- | :--- | ---: |
+| 56 | `(64T+20, 183T+53, 493T+149)` | `T ≥ 221` | 930,541 |
+| 61 | `(32T+22, 89T+46, 136T+80)` | `T ≥ 518` | 913,393 |
+
+[LateFamilies.lean](OeisA178253/FirstExponent/LateFamilies.lean) proves the first-exponent statement for the entire 61 family. The [independent replay](paper/supplement/A178253-affine-61.js) also computes the exact terminal weight of 913,393.
+
+### Finite witnesses through 65
+
+[PointWitnesses.lean](OeisA178253/FirstExponent/PointWitnesses.lean) checks the exact terminal binary weights for first exponents 56–65. For each example below, all positive powers before the indicated exponent have even binary weight.
 
 | First exponent | Positive set-bit positions | Terminal weight |
 | :--- | :--- | ---: |
@@ -49,7 +59,14 @@ The point-existence extension uses the five certificates below. All prior powers
 | 65 | (16342, 45436, 69440) | 1,049,079 |
 | 65 | (16374, 45525, 69576) | 1,049,061 |
 
-Both 65 cases have explicit oddness, weight-four and first-exponent theorems (`FirstExponentPoints.exact65a` and `exact65b`). Their respective terminal-weight theorems are also checked. Independently reproduce all five with `node paper/supplement/A178253-points-62-65.js` (Node.js 18+).
+For the two examples with first exponent 65, `FirstExponentPoints.exact65a` and `FirstExponentPoints.exact65b` prove oddness, binary weight four and the first exponent. The corresponding `terminalWeight65a` and `terminalWeight65b` theorems give the exact final weights.
+
+Run both independent checks from the repository root with Node.js 18 or later.
+
+```bash
+node paper/supplement/A178253-affine-61.js
+node paper/supplement/A178253-points-62-65.js
+```
 
 ## Reproducing the Verification
 
