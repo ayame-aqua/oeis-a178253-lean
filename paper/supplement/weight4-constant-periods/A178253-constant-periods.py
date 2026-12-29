@@ -342,5 +342,8 @@ def main():
         else:
             row["minimum_C_period"]=None
         print(j, row["mean_B_j"], row["line_orders"], row["forced_period"], row["upper_period"],flush=True)
+        # Decimal strings preserve large periods in JSON readers using binary64.
+        for k in ("forced_period","upper_period","minimum_C_period"):
+            if row[k] is not None:row[k]=str(row[k])
     if a.output:a.output.write_text(json.dumps({"J":a.J,"all_pairs":a.all_pairs,"halo":a.halo or 2*a.J,"normals":nn,"directions":nw,"rays":nr,"rows":rows},indent=2)+"\n")
 if __name__=="__main__":main()
