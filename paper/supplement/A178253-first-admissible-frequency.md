@@ -195,6 +195,10 @@ the literal integer $n=\sum_i2^{a_i}$, raising it to powers
 $1,\ldots,d$, and counting binary ones. These examples illustrate
 the proof; they are not the source of the asymptotic bounds.
 
-This supplement neither changes the manuscript nor adds any Lean
-declarations. It makes no claim about a global upper bound or
-the missing infinite families at exponents 57, 58, or 59.
+This supplement leaves the manuscript and Lean declarations unchanged.
+It makes no claim about a global upper bound.
+
+For first exponents 57, 58, and 59 at weight four, the
+[Lean development](../../OeisA178253/FirstExponent/) proves individual
+examples. The infinite families of odd bases for these exponents have
+yet to be formalized in this repository.

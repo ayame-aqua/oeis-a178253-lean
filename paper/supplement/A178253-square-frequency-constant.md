@@ -254,6 +254,10 @@ collisions with no continuation.
 The finite counts are illustrations, not estimates from which
 the leading constants were fitted. Their asymptotic derivation
 is valid for every fixed even $k$. The result concerns square
-parity only; it does not establish leading constants for
-higher powers, a global bound for first exponents, or the
-missing weight-four infinite families at 57–59.
+parity only. It gives no leading constants for higher powers or global
+bound for first exponents.
+
+For first exponents 57, 58, and 59 at weight four, the
+[Lean development](../../OeisA178253/FirstExponent/) proves individual
+examples. The infinite families of odd bases for these exponents have
+yet to be formalized in this repository.

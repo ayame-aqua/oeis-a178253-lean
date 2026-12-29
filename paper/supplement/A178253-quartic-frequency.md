@@ -418,6 +418,10 @@ $(6,20,76,153)$ at positions $(0,1,50,250,1250,6250)$.
 The finite checks validate the local parity classification,
 not a large-exponent search or a fit of the asymptotic.
 
-No new Lean declarations are made. This result is separate
-from the currently missing infinite families at first
-exponents 57–59, and does not assert a global upper bound.
+This note adds no Lean declarations and makes no claim about a global
+upper bound.
+
+For first exponents 57, 58, and 59 at weight four, the
+[Lean development](../../OeisA178253/FirstExponent/) proves individual
+examples. The infinite families of odd bases for these exponents have
+yet to be formalized in this repository.

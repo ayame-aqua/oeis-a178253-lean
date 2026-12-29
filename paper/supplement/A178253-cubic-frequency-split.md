@@ -360,6 +360,10 @@ leading terms to within the given errors; for the
 second residue class their orders agree. This completes
 both density claims.
 
-The analytic result is separate from the manuscript and the
-Lean spectrum modules. It does not resolve the outstanding
-weight-four infinite families for first exponents 57–59.
+This analytic result is independent of the manuscript and the Lean
+spectrum modules.
+
+For first exponents 57, 58, and 59 at weight four, the
+[Lean development](../../OeisA178253/FirstExponent/) proves individual
+examples. The infinite families of odd bases for these exponents have
+yet to be formalized in this repository.
