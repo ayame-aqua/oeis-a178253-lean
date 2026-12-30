@@ -42,14 +42,14 @@ def check_shards(cert):
     print("High-order forced period:",forced,"geometric upper:",upper)
     assert str(forced)==cert["forced_period"]
     if forced==upper: print("Full bounded-coefficient period certified without low-denominator rays.")
-    factors=[101,103,107,109,113,121]
+    factors=[61,67,71,73,79,83,89,97,101,103,107,109,113,121]
     for d in factors:
         p=11 if d==121 else d
         assert d in orders
         s=sum(h[d].values())
         assert s%p and (M//d)==1
         print("forced denominator factor",d,"signed sum",s,"mod",p,s%p)
-    assert math.prod(factors)==1658947674197
+    assert math.prod(factors)==1989232101225597776817484897
     return h
 
 def check_full(full,h):
@@ -72,6 +72,9 @@ def check_full(full,h):
     lo=math.lcm(*(e for e in orders if e>j));hi=math.lcm(*range(1,j+1),*orders)
     assert lo==int(row["forced_period"]) and hi==int(row["upper_period"])
     assert lo==hi==int(row["minimum_C_period"])
+    den=Fraction(row["mean_B_j"]).denominator
+    for p in [61,67,71,73,79,83,89,97,101,103,107,109,113]:assert den%p==0 and den%(p*p)!=0
+    assert den%121==0 and den%1331!=0
     print("Full row independently verified",j,len(orders),"orders; mean",row["mean_B_j"])
 
 def main():
