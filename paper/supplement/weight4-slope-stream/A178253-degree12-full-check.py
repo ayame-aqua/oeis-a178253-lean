@@ -28,7 +28,8 @@ def verify():
         ("A178253-degree12-selected.json","histogram"),
         ("A178253-degree12-high-python.json","row"),
         ("A178253-degree12-high-allpairs.json","phase12"),
-        ("A178253-degree12-extra-python.json","row")):
+        ("A178253-degree12-extra-python.json","row"),
+        ("A178253-degree12-low-python.json","row")):
         dat=read(here/name)
         rows=dat[key]["phase_histogram"] if key=="row" else dat[key]
         audit=h(rows);ds={d for d,r in audit}
