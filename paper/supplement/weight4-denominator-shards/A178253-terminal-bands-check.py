@@ -77,11 +77,36 @@ def check_full(full,h):
     assert den%121==0 and den%1331!=0
     print("Full row independently verified",j,len(orders),"orders; mean",row["mean_B_j"])
 
+def merge_shards(paths):
+    data=[json.loads(p.read_text()) for p in paths]
+    J=data[0]["J"];used=set();phase=[];meta=[]
+    for s in data:
+        assert s["J"]==J and s["target_only"]
+        allowed=set(s.get("denominators") or range(s["band"][0],s["band"][1]+1))
+        assert used.isdisjoint(allowed)
+        used.update(allowed)
+        rows=s["rows"][str(J)]["phase_histogram"]
+        assert all(d in allowed for d,r,a in rows)
+        phase.extend(rows)
+        meta.append({"band":s["band"],"denominators":s.get("denominators"),
+                     "rays":s["rays"],"directions":s["directions"]})
+    phase.sort();h=histogram(phase)
+    orders=[]
+    for d,rr in sorted(h.items()):
+        assert d>J*J//2
+        if norm([rr.get(r,0) for r in range(d)],d):orders.append(d)
+    return {"degree":J,"shards":meta,"phase":phase,"high_orders":orders,
+            "forced_period":str(math.lcm(*orders)),"upper_period":str(math.lcm(*range(1,J*J+1)))}
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("shards",type=Path,nargs="?",default=Path(__file__).with_name("A178253-degree11-shards.json"))
     ap.add_argument("--full",type=Path)
+    ap.add_argument("--merge",type=Path,nargs="+",help="merge disjoint partial generator outputs")
+    ap.add_argument("--output",type=Path)
     a=ap.parse_args()
-    h=check_shards(json.loads(a.shards.read_text()))
+    cert=merge_shards(a.merge) if a.merge else json.loads(a.shards.read_text())
+    if a.output:a.output.write_text(json.dumps(cert,separators=(",",":"))+"\n")
+    h=check_shards(cert)
     if a.full:check_full(json.loads(a.full.read_text()),h)
 if __name__=="__main__":main()
