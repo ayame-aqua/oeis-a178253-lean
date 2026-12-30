@@ -206,11 +206,37 @@ $121\prod_{61\le\ell\le121,\,\ell\text{ prime}}\ell
 =1989232101225597776817484897$. These valuations do not
 depend on any uncomputed low ray denominators.
 
-The complete rational value of the degree-eleven mean is not
-claimed by the shard certificate. Its computation requires
-adding the remaining denominator rows and the full plane mean.
+## 6. Full degree-eleven mean
 
-## 6. Reproduction
+A subsequent full terminal-only enumeration considered
+28,252,680 canonical candidate rays, 56,099 primitive
+directions and 2,161 normals. It yielded 7,355 nonzero
+signed phase entries and 13,470,842 rays with nonzero
+correction. Every selected high-denominator row matches
+the independently obtained shard certificates entry for
+entry. Every line order from 2 through 121 occurs.
+
+The full average linear coefficient is
+
+$\overline B_{11}=
+-\frac{238914117445606623951696826875393584584133833528237714933}
+{467323047803933913539938729814181506300572972460160}.$
+
+The independently computed plane mean is
+$-6018983903/6652800$, agreeing with PR #11, and the full
+signed line correction is
+$-894342437003911306198241322191930811944096165841306651649/
+1752461429264752175774770236803180648627148646725600$.
+The exact rational sum of these terms gives the displayed
+mean. The full independent Ramanujan checker reproduces
+all 120 nonzero orders and verifies all fourteen high
+prime-power denominator witnesses directly on the reduced
+full fraction. The high-shard certificate alone requires
+only about 14.1% of the full candidate count; the period was
+certified before the full mean calculation completed.
+The full computation is not claimed for degrees above 11.
+
+## 7. Reproduction
 
 The standalone Python generator computes exact integer
 histograms and rational means. When a proper band or
@@ -246,6 +272,12 @@ node A178253-degree11-high-audit.cjs brute
 The brute audit is deliberately slower. A cutoff-six terminal-only replay matched the complete earlier
 certificate exactly. The selected high-shard period and all
 fourteen denominator factor witnesses are independently checked.
+To verify the complete degree-eleven mean and the complete
+phase histogram against the independent high shards, run:
+
+~~~sh
+python3 A178253-terminal-bands-check.py --full A178253-degree11-full.json
+~~~
 
 The mathematical reductions are proved above. The finite
 histogram and frequency calculations are computer-assisted,
