@@ -60,7 +60,9 @@ For each \(2\le e\le144\), reduce
 All 143 remainders are nonzero. An independent integer Ramanujan norm
 test agrees at every order. All 34 selected high rows (3,944 entries),
 the seven unrestricted halo-26 rows (833 entries), and an additional
-four-denominator Python replay (373 entries) agree exactly with their
+four-denominator Python replay (373 entries), as well as a low-band
+Python replay of denominators 1 and 15 (801,759 candidates, 16 nonzero
+entries), agree exactly with their
 restrictions in the full histogram. These comparisons include both
 independent enumeration and exact rational arithmetic. The plane terms
 have orders at most 12, and therefore cannot cancel the higher orders.
